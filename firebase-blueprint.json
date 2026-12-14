@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "leads": {
+      "title": "Lead Submissions",
+      "description": "Captured leads from qualification wizard, strategy booking, and contact form",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "companyName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "industry": { "type": "string" },
+        "monthlyBudget": { "type": "string" },
+        "primaryGoal": { "type": "string" },
+        "expectedTimeline": { "type": "string" },
+        "serviceNeeded": { "type": "string" },
+        "isPriority": { "type": "boolean" },
+        "status": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "companyName", "createdAt"]
+    },
+    "site_content": {
+      "title": "Website Text Content CMS",
+      "description": "Dynamic CMS sections for text modifications across the entire website",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sectionKey": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "content": { "type": "object" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["sectionKey"]
+    },
+    "site_images": {
+      "title": "Website Image Gallery & Media CMS",
+      "description": "Media manager tracking all image assets across the website with custom URL overwrites",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "category": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["imageKey", "url"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "leads",
+      "description": "Secure storage for prospective client strategy submissions and inbound briefs"
+    },
+    "/site_content/{contentId}": {
+      "schema": "site_content",
+      "description": "Dynamic website text content and founder biographies"
+    },
+    "/site_images/{imageId}": {
+      "schema": "site_images",
+      "description": "Website media and image asset registry"
+    }
+  }
+}

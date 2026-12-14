@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0d0d0d;
+    --bg-secondary: #1a1a1a;
+    --accent-red: #ff002b;
+    --accent-red-dark: #b3001e;
+    --text-primary: #ffffff;
+    --text-muted: #b3b3b3;
+    --accent-gold: #d4a017;
+    --divider-line: rgba(255, 255, 255, 0.12);
+    --glow-red: rgba(255, 0, 43, 0.35);
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    zoom: 1;
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Lenis Smooth Scroll CSS Rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Smooth GPU Acceleration Helpers */
+.gpu-accelerate {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Global Premium Transition Durations and Easings */
+.transition-butter {
+  transition-property: transform, opacity, color, background-color, border-color, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar */
+html, body {
+  scrollbar-width: thin;
+  scrollbar-color: #333333 #0d0d0d;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff002b;
+}
+
+/* Modal and custom scroll containers momentum scroll */
+[data-lenis-prevent], .overflow-y-auto, .overflow-x-auto {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Handwritten script font utility fallback for CTA accents like "Let's Connect!" */
+.font-script {
+  font-family: 'Caveat', 'Dancing Script', 'Brush Script MT', cursive, sans-serif;
+}
+
+/* Custom Grid Background & Watermark */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-red-bg {
+  box-shadow: 0 0 50px -10px rgba(255, 0, 43, 0.25);
+}
+
+.glow-red-text {
+  text-shadow: 0 0 20px rgba(255, 0, 43, 0.6);
+}
+
+/* Immersive Radial Background Effect */
+.bg-radial-immersive {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 0, 43, 0.14) 0%, rgba(13, 13, 13, 0.95) 70%);
+}
+
+/* Corner Bracket Card Accents */
+.corner-brackets {
+  position: relative;
+}
+.corner-brackets::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #ff002b;
+  border-left: 2px solid #ff002b;
+  pointer-events: none;
+}
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #ff002b;
+  border-right: 2px solid #ff002b;
+  pointer-events: none;
+}
+
+/* Diagonal speed lines decorative element */
+.speed-lines {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 0, 43, 0.8),
+    rgba(255, 0, 43, 0.8) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+/* Card glassmorphism & Immersive framing */
+.glass-card {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 0, 43, 0.4);
+  box-shadow: 0 8px 30px rgba(255, 0, 43, 0.15);
+}
+
+/* Ambient Equalizer Bar Pulse Animation */
+@keyframes barEqualizer {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.55;
+  }
+}
+
+.animate-equalizer-bar {
+  animation: barEqualizer 2.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-equalizer-bar {
+    animation: none !important;
+  }
+}
+
+/* iOS WebKit & Cross-Platform 3D Card Flip Preservation */
+.perspective-container {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.card-flipper-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-face-3d {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.card-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+  -webkit-transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+}
+
+

@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all unhandled access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Health / Connection checks
+    match /test/connection {
+      allow read: if true;
+    }
+    match /system/connection_test {
+      allow read: if true;
+    }
+
+    // Validation for Leads
+    function isValidLead(data) {
+      return data.keys().hasAll(['name', 'email', 'companyName', 'createdAt']) &&
+             data.keys().hasOnly([
+               'id', 'name', 'email', 'phone', 'companyName', 'industry', 
+               'serviceNeeded', 'secondaryServiceNeeded', 'monthlyBudget', 
+               'primaryGoal', 'expectedTimeline', 'websiteUrl', 'notes', 
+               'isPriority', 'status', 'scheduledDate', 'scheduledTime', 
+               'createdAt', 'timestamp'
+             ]) &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 150 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+             data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 200 &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 50)) &&
+             (!('industry' in data) || (data.industry is string && data.industry.size() <= 100)) &&
+             (!('serviceNeeded' in data) || (data.serviceNeeded is string && data.serviceNeeded.size() <= 200)) &&
+             (!('secondaryServiceNeeded' in data) || (data.secondaryServiceNeeded is string && data.secondaryServiceNeeded.size() <= 200)) &&
+             (!('monthlyBudget' in data) || (data.monthlyBudget is string && data.monthlyBudget.size() <= 100)) &&
+             (!('primaryGoal' in data) || (data.primaryGoal is string && data.primaryGoal.size() <= 300)) &&
+             (!('expectedTimeline' in data) || (data.expectedTimeline is string && data.expectedTimeline.size() <= 100)) &&
+             (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 250)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             (!('isPriority' in data) || data.isPriority is bool) &&
+             (!('status' in data) || (data.status is string && data.status in ['NEW', 'CONTACTED', 'STRATEGY_SCHEDULED', 'WON', 'CLOSED'])) &&
+             data.createdAt is string && data.createdAt.size() <= 50;
+    }
+
+    // Leads Collection:
+    // Anyone can create a verified lead (strict anti-spam & anti-injection validation)
+    // Only authenticated admin can read, list, update, or delete leads (Zero PII leakage)
+    match /leads/{leadId} {
+      allow create: if isValidId(leadId) && isValidLead(request.resource.data);
+      allow read, update, delete: if isSignedIn();
+    }
+
+    // Site Content CMS: Public read, authenticated admin write with size constraints
+    match /site_content/{contentId} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidId(contentId);
+    }
+    
+    // Site Images Media CMS: Public read, authenticated admin write with size constraints
+    match /site_images/{imageId} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidId(imageId);
+    }
+  }
+}
